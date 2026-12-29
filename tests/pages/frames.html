@@ -1,0 +1,6 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Rahmen</title></head><body><h1>Seite mit mehreren Rahmen</h1>
+<iframe name="same" src="/frame-inner.html"></iframe><iframe name="cross" src="http://127.0.0.1:PORT/frame-inner.html"></iframe>
+<iframe name="srcdoc" srcdoc="<p id=t>Dieser Rahmen hat eingebetteten Inhalt.</p>"></iframe><iframe name="blank" id="blankEl"></iframe>
+<iframe name="sandbox" sandbox src="/frame-inner.html"></iframe>
+<script>blankEl.contentDocument.body.innerHTML='<p id=t>Dieser leere Rahmen wurde gefüllt.</p>';
+setTimeout(()=>{const f=document.createElement('iframe');f.name='added';f.src='/frame-inner.html';document.body.append(f)},1500)</script></body></html>

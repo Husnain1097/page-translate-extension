@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Page Translate options</title><link rel="stylesheet" href="ui.css">
+<style>
+main { max-width: 660px; margin: 0 auto; padding: 32px 20px 60px; }
+h1 { font-size: 22px; margin: 0 0 20px; display: flex; gap: 10px; align-items: center; } h1 img { width: 28px; }
+h2 { font-size: 16px; margin: 0 0 6px; }
+section { border-top: 1px solid var(--line); padding: 20px 0; }
+p { margin: 6px 0; } ul { margin: 6px 0; padding-left: 20px; }
+.notice { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 24px; }
+.keyrow { display: flex; gap: 8px; margin: 10px 0 6px; } .keyrow input { flex: 1; min-width: 0; }
+.list { list-style: none; padding: 0; } .list li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 0; overflow-wrap: anywhere; }
+.list li button { padding: 2px 9px; }
+h3 { font-size: 14px; margin: 12px 0 0; }
+kbd { border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; background: var(--card); font: inherit; font-size: 13px; }
+</style></head>
+<body><main>
+<h1><img src="icons/128.png" alt="">Page Translate options</h1>
+
+<div class="notice"><h2>Text on pages you translate is sent to Google</h2>
+<p>When you translate a page or a selection, its visible text, labels and title are sent to Google Translate. That includes private pages such as email or banking if you translate them, so take care with "always translate" rules.</p>
+<p>What you type into forms, passwords and other field values are never sent as part of a page. Text you select yourself and choose to translate is sent. Working out a page's language happens on your computer.</p></div>
+
+<section><h2>Language</h2>
+<label for="target">Translate into</label><select id="target"></select></section>
+
+<section><h2>Behaviour</h2>
+<label class="check"><input type="checkbox" id="offer"><span>Offer to translate when a page is in another language</span></label>
+<label class="check"><input type="checkbox" id="respectInner"><span>Leave parts marked "do not translate" by the site alone (often names and code)</span></label>
+</section>
+
+<section><h2>Saved rules</h2><div id="rules"></div></section>
+
+<section><h2>How Google Translate is reached</h2>
+<p><b>Without a key (default).</b> Free and works straight away. It uses a Google web address that is not an official service, so Google can slow it down, block it for a while or change it without notice.</p>
+<p><b>With your own Cloud Translation key.</b> The official, dependable service. It needs a Google Cloud project with billing turned on, and Google charges by the character above its free monthly amount.</p>
+<label for="key">Cloud Translation API key (optional)</label>
+<div class="keyrow"><input type="password" id="key" autocomplete="off" spellcheck="false"><button id="saveKey" class="main">Save</button><button id="testKey">Test</button><button id="dropKey">Remove</button></div>
+<div id="keyMsg" class="small dim" role="status"></div>
+<p class="small dim">The key is stored unencrypted in this Chrome profile only and is sent only to Google. In Google Cloud, restrict it to the Cloud Translation API.</p></section>
+
+<section><h2>Shortcuts</h2><div id="keys"></div>
+<p><button id="shortcuts">Change shortcuts</button></p></section>
+
+<section><h2>Where it cannot work</h2>
+<ul><li>Chrome's own pages (<kbd>chrome://</kbd>), the Chrome Web Store, other extensions' pages and the built-in PDF viewer. Chrome blocks every extension there.</li>
+<li>Text that is part of an image, a video or a canvas drawing, such as Google Docs, many maps and games.</li>
+<li>Files on your computer, unless you turn on "Allow access to file URLs" for this extension.</li>
+<li>Incognito windows, unless you turn on "Allow in Incognito".</li></ul></section>
+</main><script src="common.js"></script><script src="options.js"></script></body></html>

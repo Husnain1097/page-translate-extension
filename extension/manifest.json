@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Page Translate Everywhere",
+  "version": "1.0.0",
+  "description": "Translates whole pages in place with Google Translate, including sites where the built-in translator fails or never offers.",
+  "minimum_chrome_version": "120",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": {
+    "default_title": "Translate this page",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "permissions": ["storage", "contextMenus", "scripting", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["common.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    }
+  ],
+  "commands": {
+    "translate-page": {
+      "suggested_key": { "default": "Alt+Shift+L" },
+      "description": "Translate this page / show original"
+    },
+    "translate-selection": {
+      "suggested_key": { "default": "Alt+Shift+Y" },
+      "description": "Translate selected text"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Neu zeichnen</title></head><body><h1>Diese Seite zeichnet sich ständig neu</h1><div id="root"></div><p id="fight">Dieser Satz wird immer zurückgesetzt.</p><p id="tick">Noch 100 Sekunden bis zum Start</p><div id="loop"><p>Dieser Kasten baut sich selbst neu auf.</p></div>
+<script>window.errors=[];addEventListener('error',e=>errors.push(e.message));let n=0;window.loops=0;window.writes=0;
+// React-like: keeps references to its own text nodes and updates them in place
+const li=[],ul=document.createElement('ul');root.append(ul);for(let i=0;i<5;i++){const t=document.createTextNode('');const l=document.createElement('li');l.append(t);ul.append(l);li.push(t)}
+const words=['Der Hund schläft im Garten','Die Kinder spielen Fußball','Der Kaffee ist sehr heiß'];
+function render(){n++;li.forEach((t,i)=>t.nodeValue=words[(i+n)%3]);if(n%5===0){ul.remove();root.append(ul)}}render();setInterval(render,700);
+// a page that undoes any change to its text
+const ft=fight.firstChild,F=ft.data;new MutationObserver(()=>{if(ft.data!==F){writes++;ft.data=F}}).observe(fight,{characterData:true,subtree:true});
+let s=100;setInterval(()=>tick.firstChild.data='Noch '+(--s)+' Sekunden bis zum Start',1000);
+// a page that rebuilds a whole box when anything in it changes
+const L=loop.innerHTML;new MutationObserver(()=>{loops++;if(loop.innerHTML!==L)loop.innerHTML=L}).observe(loop,{characterData:true,subtree:true});</script></body></html>

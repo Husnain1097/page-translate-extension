@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page Translate Everywhere: translate any web page in Chrome</title>
+<meta name="description" content="Chrome translate not working? Free, open source Chrome extension that translates whole web pages in place, even where the built-in translator fails.">
+<link rel="canonical" href="https://husnain1097.github.io/page-translate-extension/">
+<link rel="icon" href="img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Page Translate Everywhere: translate any web page in Chrome">
+<meta property="og:description" content="Free, open source extension for pages where Chrome's built-in translator fails or never appears.">
+<meta property="og:url" content="https://husnain1097.github.io/page-translate-extension/">
+<meta property="og:image" content="https://husnain1097.github.io/page-translate-extension/img/before-after.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Page Translate Everywhere","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","description":"Chrome extension that translates whole web pages in place with Google Translate.","url":"https://husnain1097.github.io/page-translate-extension/","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+:root{color-scheme:light dark;--fg:#1c1f24;--bg:#fff;--dim:#555d68;--line:#dcdfe4;--main:#1a5fd0;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--fg:#e9ebee;--bg:#1a1d21;--dim:#a5acb6;--line:#3a3f47;--main:#8ab4f8;--on:#10213d}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,"Segoe UI",sans-serif;color:var(--fg);background:var(--bg)}
+main{max-width:860px;margin:0 auto;padding:56px 20px 72px}h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:0 0 14px;text-wrap:balance}
+h2{font-size:24px;margin:52px 0 10px}h3{font-size:17px;margin:22px 0 2px}p{margin:6px 0;max-width:68ch}.lead{font-size:19px;color:var(--dim)}
+a{color:var(--main)}.go{display:inline-block;margin:20px 14px 6px 0;padding:11px 20px;border-radius:10px;background:var(--main);color:var(--on);text-decoration:none;font-weight:600}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;margin-top:26px;display:block}li{margin:5px 0;max-width:68ch}footer{margin-top:60px;border-top:1px solid var(--line);padding-top:18px;color:var(--dim);font-size:14.5px}
+</style>
+</head>
+<body><main>
+<h1>Translate any web page in Chrome, even when Chrome won't</h1>
+<p class="lead">Page Translate Everywhere is a free, open source Chrome extension. It translates whole pages in place with Google Translate, including sites where the built-in translator fails or never appears.</p>
+<a class="go" href="https://github.com/Husnain1097/page-translate-extension/releases/latest">Download the extension</a> <a href="https://github.com/Husnain1097/page-translate-extension">View the code on GitHub</a>
+<img src="img/before-after.png" width="1600" height="492" alt="A German bakery page before and after it is translated to English in place">
+
+<h2>Why Chrome translate is not working on some sites</h2>
+<p>Some sites switch translation off with a <code>notranslate</code> tag. Others load their text after the page opens, or keep it inside frames and web components. Sometimes Chrome simply gets the language wrong. This extension handles all of these.</p>
+
+<h2>What you get</h2>
+<ul>
+<li>The page stays the same page: links and buttons keep working, and "Show original" puts the text back.</li>
+<li>Select text to translate only that part in a small popup.</li>
+<li>Always translate a site or a language, or never translate a site.</li>
+<li>Over 100 languages, including right-to-left ones.</li>
+<li>No account and no tracking.</li>
+</ul>
+<img src="img/selection.png" width="1100" height="480" alt="Selected German text with its English translation in a small popup">
+
+<h2>Install in Chrome</h2>
+<ol>
+<li>Download the zip from the latest release and unzip it.</li>
+<li>Open <code>chrome://extensions</code> and turn on Developer mode.</li>
+<li>Click "Load unpacked" and choose the unzipped folder.</li>
+<li>Press Alt+Shift+L on any page to translate it.</li>
+</ol>
+
+<h2>Questions</h2>
+<h3>Is it free?</h3><p>Yes. It works without a key by using an unofficial Google address, which Google can limit or change. You can add your own Cloud Translation key for the official service.</p>
+<h3>What happens to my data?</h3><p>Text on pages you translate is sent to Google. Passwords and what you type into forms are not. <a href="https://github.com/Husnain1097/page-translate-extension/blob/main/PRIVACY.md">Read the privacy page</a>.</p>
+<h3>Where can it not work?</h3><p>On Chrome's own pages, in the Chrome Web Store and in the PDF viewer, where Chrome blocks extensions. Text inside images, videos and canvas drawings such as Google Docs cannot be translated either.</p>
+<footer>MIT License. Not affiliated with or endorsed by Google. Google Translate and Chrome are trademarks of Google LLC.</footer>
+</main></body></html>

@@ -1,0 +1,5 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Schatten</title></head><body><h1>Seite mit Webkomponenten</h1><x-open><span>Eingesetzter Text von außen</span></x-open><x-closed></x-closed><div id="lazy"></div>
+<script>customElements.define('x-open',class extends HTMLElement{constructor(){super();this.attachShadow({mode:'open'}).innerHTML='<p>Text in der offenen Komponente</p><slot></slot><x-inner></x-inner>'}});
+customElements.define('x-inner',class extends HTMLElement{constructor(){super();this.attachShadow({mode:'open'}).innerHTML='<p>Tief verschachtelter Text der Komponente</p>'}});
+customElements.define('x-closed',class extends HTMLElement{constructor(){super();window.closedRoot=this.attachShadow({mode:'closed'});closedRoot.innerHTML='<p>Text in der geschlossenen Komponente</p>'}});
+setTimeout(()=>{lazy.attachShadow({mode:'open'}).innerHTML='<p>Später angehängter Text der Komponente</p>'},2000)</script></body></html>

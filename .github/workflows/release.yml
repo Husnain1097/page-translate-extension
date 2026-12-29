@@ -1,0 +1,19 @@
+# Pushing a tag such as v1.0.0 builds the zip and publishes a release.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cp -r extension page-translate-extension
+          cp LICENSE PRIVACY.md page-translate-extension/
+          zip -r page-translate-extension.zip page-translate-extension
+          gh release create "$GITHUB_REF_NAME" page-translate-extension.zip --title "Page Translate Everywhere $GITHUB_REF_NAME" --notes "Download page-translate-extension.zip, unzip it, then load the folder from chrome://extensions with Developer mode on. Steps are in the README."
+        env:
+          GH_TOKEN: ${{ github.token }}

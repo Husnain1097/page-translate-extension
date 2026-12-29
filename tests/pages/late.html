@@ -1,0 +1,6 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Nachrichten</title></head><body><h1>Aktuelle Nachrichten aus der Stadt</h1><div id="app"></div><div id="feed"></div>
+<script>setTimeout(()=>{app.innerHTML='<p id="late">Dieser Absatz wurde später geladen.</p>'},1500);
+let n=0;const w=['Der Zug kommt heute später','Das Wetter wird morgen besser','Die Schule beginnt im September','Ein neues Museum wurde eröffnet','Der Markt ist am Samstag geöffnet'];
+function more(){for(let i=0;i<5;i++){const d=document.createElement('p');d.className='item';d.style.height='200px';d.textContent=w[i]+', Teil '+(++n)+'.';feed.append(d)}}
+more();addEventListener('scroll',()=>{if(n<30&&innerHeight+scrollY>document.body.scrollHeight-300)more()});
+function route(){history.pushState({},'','/late.html?seite=2');document.title='Zweite Seite';app.innerHTML='<h2 id="routed">Willkommen auf der zweiten Seite</h2>'}</script></body></html>

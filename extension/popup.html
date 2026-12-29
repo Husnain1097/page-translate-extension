@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Page Translate</title><link rel="stylesheet" href="ui.css">
+<style>
+body { width: 320px; padding: 14px; }
+.langs { display: grid; grid-template-columns: 44px 1fr; gap: 8px; align-items: center; margin-bottom: 12px; }
+#go { width: 100%; padding: 9px; }
+#status { min-height: 21px; margin: 8px 0; overflow-wrap: anywhere; }
+progress { width: 100%; height: 4px; display: block; accent-color: var(--main); }
+.rules { border-top: 1px solid var(--line); padding: 8px 0; }
+.rules span { min-width: 0; overflow-wrap: anywhere; }
+footer { border-top: 1px solid var(--line); padding-top: 9px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+</style></head>
+<body>
+<main id="main">
+  <div class="langs">
+    <label for="from" class="dim">From</label><select id="from"></select>
+    <label for="to" class="dim">To</label><select id="to"></select>
+  </div>
+  <button id="go" class="main">Translate this page</button>
+  <div id="status" class="small dim" role="status"></div>
+  <progress id="bar" max="100" value="0" hidden></progress>
+  <button id="retry" hidden>Try again</button>
+  <div class="rules">
+    <label class="check"><input type="checkbox" id="alwaysSite"><span>Always translate <b id="site"></b></span></label>
+    <label class="check"><input type="checkbox" id="alwaysLang"><span>Always translate <b id="lang"></b></span></label>
+    <label class="check"><input type="checkbox" id="neverSite"><span>Never translate this site automatically</span></label>
+  </div>
+</main>
+<p id="blocked" hidden></p>
+<footer><span class="small dim">Page text is sent to Google.</span><span><button id="sel" class="link small">Selection</button> · <button id="opts" class="link small">Options</button></span></footer>
+<script src="common.js"></script><script src="popup.js"></script>
+</body></html>
